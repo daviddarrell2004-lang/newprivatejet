@@ -1,0 +1,414 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --navy: #1B1F3B;
+  --amber: #E8913A;
+  --rose-gold: #D4878F;
+  --stratosphere: #FAF7F2;
+  --navy-light: #252A50;
+  --amber-muted: #C97A2A;
+  --rose-muted: #C07078;
+  --ink: #0F1220;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--stratosphere);
+  color: var(--navy);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+}
+
+/* Grain texture overlay */
+.grain-overlay::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* Hero */
+.hero-headline {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  font-weight: 300;
+  font-style: italic;
+}
+
+.hero-sub {
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  font-weight: 500;
+}
+
+/* Image reveal */
+.image-reveal {
+  position: relative;
+  overflow: hidden;
+}
+
+.reveal-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: var(--navy);
+  z-index: 10;
+  transform-origin: left;
+}
+
+/* Masonry */
+.masonry-grid {
+  columns: 3;
+  column-gap: 1.25rem;
+}
+
+@media (max-width: 1024px) {
+  .masonry-grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .masonry-grid {
+    columns: 1;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+/* Fleet card */
+.fleet-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--navy);
+}
+
+.fleet-card-inner {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fleet-card:hover .fleet-card-inner {
+  transform: scale(1.04);
+}
+
+.fleet-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 14, 35, 0.96) 0%,
+    rgba(11, 14, 35, 0.5) 45%,
+    transparent 80%
+  );
+  transition: opacity 0.5s ease;
+}
+
+.fleet-card:hover .fleet-card-overlay {
+  opacity: 0.85;
+}
+
+/* Booking drawer */
+.booking-drawer {
+  position: absolute;
+  inset: 0;
+  background: rgba(27, 31, 59, 0.97);
+  backdrop-filter: blur(16px);
+  z-index: 20;
+  transform: translateY(100%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.booking-drawer.open {
+  transform: translateY(0);
+}
+
+/* Testimonial band */
+.testimonial-band {
+  background: linear-gradient(105deg, var(--navy) 0%, #2A2050 35%, #6B3A1F 70%, var(--amber) 100%);
+}
+
+/* Nav link underline */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--amber);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Scroll indicator line */
+@keyframes scrollLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+.scroll-line {
+  animation: scrollLine 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Animate on scroll */
+.animate-on-scroll {
+  opacity: 1;
+}
+
+@keyframes fadeUpIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up-in {
+  animation: fadeUpIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Stagger */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* Amber badge pulse */
+@keyframes badgePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.badge-pulse {
+  animation: badgePulse 2.5s ease-in-out infinite;
+}
+
+/* Input styles */
+.charter-input {
+  background: rgba(250, 247, 242, 0.06);
+  border: 1px solid rgba(250, 247, 242, 0.15);
+  color: var(--stratosphere);
+  transition: border-color 0.3s ease, background 0.3s ease;
+  outline: none;
+}
+
+.charter-input:focus {
+  border-color: var(--amber);
+  background: rgba(250, 247, 242, 0.1);
+}
+
+.charter-input::placeholder {
+  color: rgba(250, 247, 242, 0.35);
+}
+
+/* Light-mode charter inputs (booking page) */
+.charter-input-light {
+  background: #ffffff;
+  border: 1px solid rgba(27, 31, 59, 0.15);
+  color: var(--navy);
+  transition: border-color 0.3s ease, background 0.3s ease;
+  outline: none;
+}
+
+.charter-input-light:focus {
+  border-color: var(--amber);
+  background: #ffffff;
+}
+
+.charter-input-light::placeholder {
+  color: rgba(27, 31, 59, 0.3);
+}
+
+/* Toggle switch */
+.toggle-track {
+  width: 44px;
+  height: 24px;
+  background: rgba(250, 247, 242, 0.15);
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.toggle-track.active {
+  background: var(--amber);
+}
+
+.toggle-thumb {
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 9999px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.toggle-track.active .toggle-thumb {
+  transform: translateX(20px);
+}
+
+/* Light-mode toggle switch */
+.toggle-track-light {
+  width: 44px;
+  height: 24px;
+  background: rgba(27, 31, 59, 0.12);
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  border: none;
+  flex-shrink: 0;
+}
+
+.toggle-track-light.active {
+  background: var(--amber);
+}
+
+.toggle-thumb-light {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 9999px;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+.toggle-track-light.active .toggle-thumb-light {
+  transform: translateX(20px);
+}
+
+/* Sticky bottom bar */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(27, 31, 59, 0.96);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(232, 145, 58, 0.2);
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sticky-bar.visible {
+  transform: translateY(0);
+}
+
+/* Rose gold divider */
+.rose-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--rose-gold), transparent);
+}
+
+/* Process step card */
+.process-card {
+  background: rgba(27, 31, 59, 0.04);
+  border: 1px solid rgba(27, 31, 59, 0.08);
+  transition: border-color 0.4s ease, background 0.4s ease;
+}
+
+.process-card:hover {
+  border-color: var(--rose-gold);
+  background: rgba(212, 135, 143, 0.04);
+}
+
+/* Vertical text */
+.vertical-text {
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+  letter-spacing: 0.4em;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--stratosphere);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--amber);
+  border-radius: 2px;
+}
+
+/* Amber CTA button */
+.btn-amber {
+  background: var(--amber);
+  color: var(--navy);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn-amber:hover {
+  background: #D4802E;
+  transform: translateY(-1px);
+}
+
+/* Ghost button */
+.btn-ghost {
+  border: 1px solid rgba(250, 247, 242, 0.25);
+  color: var(--stratosphere);
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--amber);
+  background: rgba(232, 145, 58, 0.08);
+  color: var(--amber);
+}
+
+/* Payment option card */
+.payment-option {
+  cursor: pointer;
+}
+
+.payment-option:focus {
+  outline: none;
+  border-color: var(--amber);
+}
